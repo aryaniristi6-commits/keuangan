@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#315b46">
+<title>My Finance</title>
+<style>
+:root {
+ --green:#315b46;
+ --green2:#527b62;
+ --sage:#e6eee5;
+ --cream:#faf8f1;
+ --ink:#26352c;
+ --muted:#78847b;
+ --line:#e8ece6;
+ --red:#bd6262;
+ --redbg:#f8eaea;
+ --gold:#a47b38;
+ --goldbg:#f7f0df;
+ --white:#fff;
+ --shadow:0 12px 34px rgba(42,67,49,.08);
+}
+* {box-sizing:border-box}
+body {
+ margin:0;
+ background:linear-gradient(145deg,#f5f7f1,#edf3ed 55%,#faf8f1);
+ font-family:Arial,sans-serif;
+ color:var(--ink);
+}
+.wrap {
+ max-width:1000px;
+ margin:auto;
+ padding:28px 18px 55px;
+}
+header {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:24px;
+}
+.brand {
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.logo {
+ width:48px;
+ height:48px;
+ border-radius:16px;
+ background:var(--green);
+ color:white;
+ display:grid;
+ place-items:center;
+ font-size:24px;
+}
+h1 {
+ font-size:24px;
+ margin:0;
+ color:var(--green);
+}
+.subtitle {
+ font-size:12px;
+ color:var(--muted);
+ margin-top:4px;
+}
+.month-pill {
+ background:white;
+ border:1px solid var(--line);
+ border-radius:30px;
+ padding:9px 13px;
+ color:var(--green);
+ font-size:12px;
+ font-weight:bold;
+}
+.eyebrow {
+ font-size:10px;
+ letter-spacing:1.5px;
+ font-weight:800;
+ color:var(--muted);
+ margin-bottom:12px;
+}
+.hero {
+ background:linear-gradient(120deg,#315b46,#527b62);
+ color:white;
+ border-radius:25px;
+ padding:25px 26px;
+ box-shadow:0 15px 35px #315b4625;
+ margin-bottom:16px;
+}
+.hero .eyebrow {color:#d7e4d8}
+.hero-label {
+ font-size:13px;
+ color:#e2eee3;
+}
+.hero-amount {
+ font-size:clamp(30px,6vw,42px);
+ font-weight:800;
+ margin:7px 0;
+}
+.hero-note {
+ font-size:12px;
+ color:#d6e4d8;
+}
+.stats {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:13px;
+ margin-bottom:17px;
+}
+.stat,.panel {
+ background:rgba(255,255,255,.92);
+ border:1px solid #e9eee8;
+ border-radius:19px;
+ padding:18px;
+ box-shadow:var(--shadow);
+}
+.stat-top {
+ display:flex;
+ align-items:center;
+ gap:8px;
+ font-size:12px;
+ color:var(--muted);
+}
+.dot {
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ background:var(--green2);
+}
+.dot.red {background:var(--red)}
+.dot.gold {background:#bd9850}
+.stat-value {
+ font-size:clamp(17px,3vw,23px);
+ font-weight:800;
+ margin-top:10px;
+}
+.green {color:var(--green)}
+.redtext {color:var(--red)}
+.goldtext {color:var(--gold)}
+.main-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px;
+ margin-bottom:16px;
+}
+.panel h2 {
+ font-size:16px;
+ margin:0 0 15px;
+ color:var(--green);
+}
+.panel-sub {
+ font-size:11px;
+ color:var(--muted);
+ margin-top:-9px;
+ margin-bottom:14px;
+}
+.rows {
+ display:flex;
+ flex-direction:column;
+}
+.entry {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:13px 0;
+ border-bottom:1px solid var(--line);
+ gap:10px;
+}
+.entry:last-child {border-bottom:0}
+.entry-left {
+ display:flex;
+ align-items:center;
+ gap:11px;
+ min-width:0;
+}
+.entry-icon {
+ width:36px;
+ height:36px;
+ flex:0 0 36px;
+ border-radius:12px;
+ background:#f1f5ef;
+ display:grid;
+ place-items:center;
+ font-size:16px;
+}
+.entry-name {
+ font-size:13px;
+ font-weight:bold;
+}
+.entry-desc {
+ font-size:10px;
+ color:var(--muted);
+ margin-top:3px;
+}
+.entry-value {
+ font-size:13px;
+ font-weight:800;
+ white-space:nowrap;
+}
+.total-row {
+ display:flex;
+ justify-content:space-between;
+ background:#f1f5ef;
+ border-radius:13px;
+ padding:13px;
+ margin-top:12px;
+ font-size:12px;
+ font-weight:800;
+}
+.savings-list {
+ display:grid;
+ gap:9px;
+}
+.saving-line {
+ display:flex;
+ justify-content:space-between;
+ padding:11px 12px;
+ background:#f7f9f5;
+ border-radius:12px;
+ font-size:12px;
+}
+.saving-line span:first-child {
+ color:var(--muted);
+}
+.progress-wrap {margin-top:16px}
+.progress-label {
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ color:var(--muted);
+ margin-bottom:7px;
+}
+.progress {
+ height:9px;
+ background:#e9eee8;
+ border-radius:20px;
+ overflow:hidden;
+}
+.progress div {
+ height:100%;
+ background:linear-gradient(90deg,#527b62,#8cac8c);
+ width:36.67%;
+ border-radius:20px;
+}
+.notice {
+ display:flex;
+ gap:11px;
+ background:var(--goldbg);
+ border:1px solid #eee3c9;
+ color:#705b35;
+ padding:14px;
+ border-radius:15px;
+ font-size:12px;
+ line-height:1.55;
+ margin-bottom:17px;
+}
+.notice-icon {font-size:18px}
+.footer {
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ padding:10px;
+}
+@media(max-width:650px) {
+ .wrap {padding:19px 13px 35px}
+ .stats {grid-template-columns:1fr 1fr}
+ .stat:last-child {grid-column:span 2}
+ .main-grid {grid-template-columns:1fr}
+ .hero {padding:22px}
+ h1 {font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+ <div class="brand">
+  <div class="logo">✦</div>
+  <div>
+   <h1>My Finance</h1>
+   <div class="subtitle">
+    Catatan kecil, keuangan lebih teratur
+   </div>
+  </div>
+ </div>
+ <div class="month-pill">RINGKASAN BULANAN</div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">TOTAL PEMASUKAN BULANAN</div>
+ <div class="hero-label">Pemasukan dari uang harian</div>
+ <div class="hero-amount">Rp210.000</div>
+ <div class="hero-note">Rp10.000 × 21 hari masuk</div>
+</section>
+
+<section class="stats">
+
+ <div class="stat">
+  <div class="stat-top">
+   <span class="dot red"></span>
+   Total pengeluaran
+  </div>
+  <div class="stat-value redtext">Rp430.000</div>
+ </div>
+
+ <div class="stat">
+  <div class="stat-top">
+   <span class="dot gold"></span>
+   Tabungan awal
+  </div>
+  <div class="stat-value goldtext">Rp300.000</div>
+ </div>
+
+ <div class="stat">
+  <div class="stat-top">
+   <span class="dot"></span>
+   Sisa tabungan
+  </div>
+  <div class="stat-value green">Rp110.000</div>
+ </div>
+
+</section>
+
+<div class="main-grid">
+
+ <section class="panel">
+  <h2>Rincian Pengeluaran</h2>
+  <div class="panel-sub">
+   Daftar kebutuhan selama satu bulan
+  </div>
+
+  <div class="rows">
+
+   <div class="entry">
+    <div class="entry-left">
+     <div class="entry-icon">💄</div>
+     <div>
+      <div class="entry-name">Make up</div>
+      <div class="entry-desc">
+       Perawatan & kecantikan
+      </div>
+     </div>
+    </div>
+    <div class="entry-value redtext">
+     Rp130.000
+    </div>
+   </div>
+
+   <div class="entry">
+    <div class="entry-left">
+     <div class="entry-icon">🍜</div>
+     <div>
+      <div class="entry-name">Jajan</div>
+      <div class="entry-desc">
+       Makanan & minuman
+      </div>
+     </div>
+    </div>
+    <div class="entry-value redtext">
+     Rp210.000
+    </div>
+   </div>
+
+   <div class="entry">
+    <div class="entry-left">
+     <div class="entry-icon">👚</div>
+     <div>
+      <div class="entry-name">Pakaian</div>
+      <div class="entry-desc">
+       Kebutuhan pakaian
+      </div>
+     </div>
+    </div>
+    <div class="entry-value redtext">
+     Rp90.000
+    </div>
+   </div>
+
+  </div>
+
+  <div class="total-row">
+   <span>Total pengeluaran</span>
+   <strong class="redtext">Rp430.000</strong>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Rincian Tabungan</h2>
+  <div class="panel-sub">
+   Perjalanan tabungan bulan ini
+  </div>
+
+  <div class="savings-list">
+   <div class="saving-line">
+    <span>Tabungan awal</span>
+    <strong>Rp300.000</strong>
+   </div>
+
+   <div class="saving-line">
+    <span>Tabungan terpakai</span>
+    <strong class="redtext">− Rp190.000</strong>
+   </div>
+
+   <div class="saving-line">
+    <span>Sisa tabungan</span>
+    <strong class="green">Rp110.000</strong>
+   </div>
+  </div>
+
+  <div class="progress-wrap">
+   <div class="progress-label">
+    <span>Tabungan tersisa</span>
+    <strong>36,7%</strong>
+   </div>
+   <div class="progress">
+    <div></div>
+   </div>
+  </div>
+ </section>
+
+</div>
+
+<div class="notice">
+ <div class="notice-icon">ⓘ</div>
+ <div>
+  <strong>Catatan perhitungan</strong><br>
+  Pemasukan Rp210.000 + tabungan terpakai
+  Rp190.000 = Rp400.000. Total pengeluaran
+  Rp430.000, sehingga masih ada selisih
+  Rp30.000 yang perlu dicocokkan.
+  Sisa tabungan Rp110.000 sudah sesuai
+  dengan tabungan awal Rp300.000 dikurangi
+  Rp190.000.
+ </div>
+</div>
+
+<div class="footer">
+ MY FINANCE • Kelola uang dengan lebih bijak ♡
+</div>
+
+</div>
+</body>
+</html>
